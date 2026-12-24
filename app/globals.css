@@ -3,11 +3,16 @@
 :root {
   --background: #000000;
   --foreground: #ffffff;
+  --invite-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --font-display: var(--font-display-src);
+  --font-grace: var(--font-grace-src);
+  --font-script: var(--font-script-src);
+  --font-label: var(--font-label-src);
 }
 
 html {
@@ -18,4 +23,260 @@ body {
   background: var(--background);
   color: var(--foreground);
   min-height: 100dvh;
+}
+
+video {
+  display: block;
+}
+
+.invite-scene {
+  min-height: 100dvh;
+}
+
+.invite-text-glow {
+  text-shadow:
+    0 1px 2px rgb(0 0 0 / 0.85),
+    0 4px 18px rgb(0 0 0 / 0.65);
+}
+
+.invite-scrim-top {
+  background: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0.55) 0%,
+    rgb(0 0 0 / 0.15) 55%,
+    transparent 100%
+  );
+}
+
+.invite-scrim-bottom {
+  background: linear-gradient(
+    0deg,
+    rgb(0 0 0 / 0.65) 0%,
+    rgb(0 0 0 / 0.35) 45%,
+    transparent 100%
+  );
+}
+
+.invite-zone-top {
+  position: absolute;
+  top: max(7%, env(safe-area-inset-top, 0px));
+  left: 0;
+  right: 0;
+  z-index: 3;
+  max-width: 88%;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.invite-zone-bottom {
+  position: absolute;
+  bottom: max(5%, env(safe-area-inset-bottom, 0px));
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding-inline: 1rem;
+  text-align: center;
+}
+
+.invite-names-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.invite-vine {
+  margin-right: 0.15rem;
+  align-self: flex-end;
+  margin-bottom: 0.35rem;
+}
+
+.invite-date-long {
+  display: none;
+}
+
+.invite-date-short {
+  display: inline;
+}
+
+@media (min-width: 768px) {
+  .invite-date-long {
+    display: inline;
+  }
+
+  .invite-date-short {
+    display: none;
+  }
+}
+
+.invite-verse-panel {
+  margin-top: 0.65rem;
+  max-width: 22rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.25rem;
+  background: rgb(0 0 0 / 0.42);
+  backdrop-filter: blur(6px);
+}
+
+@keyframes inviteReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes inviteGhost {
+  to {
+    opacity: 0.4;
+  }
+}
+
+@keyframes inviteRevealVerse {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 0.88;
+    transform: translateY(0);
+  }
+}
+
+@keyframes inviteLetterIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.invite-block {
+  opacity: 0;
+  animation-play-state: paused;
+}
+
+.invite-copy--active .invite-block {
+  animation-play-state: running;
+}
+
+.invite-char {
+  display: inline-block;
+  opacity: 0;
+  animation: inviteLetterIn 0.55s var(--invite-ease) forwards;
+  animation-play-state: paused;
+}
+
+.invite-stagger--active .invite-char {
+  animation-play-state: running;
+}
+
+.invite-block-a {
+  font-family: var(--font-grace), Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.1rem, 2.8vw, 1.65rem);
+  animation:
+    inviteReveal 1.2s var(--invite-ease) 2s forwards,
+    inviteGhost 1s var(--invite-ease) 11.5s forwards;
+}
+
+.invite-block-b1,
+.invite-block-b2 {
+  font-family: var(--font-grace), Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(0.95rem, 2.2vw, 1.25rem);
+  line-height: 1.45;
+  animation:
+    inviteReveal 1.2s var(--invite-ease) forwards,
+    inviteGhost 1s var(--invite-ease) 11.5s forwards;
+}
+
+.invite-block-b1 {
+  animation-delay: 3.2s, 11.5s;
+}
+
+.invite-block-b2 {
+  animation-delay: 4.4s, 11.5s;
+}
+
+.invite-block-c {
+  font-family: var(--font-script), cursive;
+  font-size: clamp(1.85rem, 5.5vw, 3rem);
+  line-height: 1.15;
+  opacity: 1;
+  animation: none;
+}
+
+.invite-names-text {
+  font-family: inherit;
+}
+
+.invite-block-d {
+  font-family: var(--font-label), system-ui, sans-serif;
+  font-weight: 300;
+  font-size: clamp(0.55rem, 1.4vw, 0.7rem);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  animation: inviteReveal 1.1s var(--invite-ease) 8.2s forwards;
+}
+
+.invite-block-e,
+.invite-hero {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.85rem, 5.2vw, 2.85rem);
+  line-height: 1.05;
+  opacity: 1;
+  animation: none;
+}
+
+.invite-block-f {
+  position: static;
+  font-family: var(--font-grace), Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(0.62rem, 1.6vw, 0.78rem);
+  line-height: 1.45;
+  animation: inviteRevealVerse 1.4s var(--invite-ease) 12.5s forwards;
+}
+
+.invite-block-f span:last-child {
+  font-family: var(--font-display), Georgia, serif;
+  font-style: normal;
+  font-size: 0.95em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invite-block {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+
+  .invite-char {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+
+  .invite-block-a,
+  .invite-block-b1,
+  .invite-block-b2 {
+    opacity: 0.4;
+  }
+
+  .invite-block-f {
+    opacity: 0.88;
+  }
 }

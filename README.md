@@ -2,7 +2,14 @@ Save-the-date site for Anith & Blessy — Next.js on Vercel.
 
 ## Getting Started
 
-Copy env template (optional until video is uploaded):
+Media masters live in `assets/` (not committed). Sync before dev:
+
+```bash
+npm run media:sync    # copies to public/media/
+npm run media:poster  # optional: public/poster.jpg from video
+```
+
+Copy env if you do not have `.env.local` yet:
 
 ```bash
 cp .env.example .env.local

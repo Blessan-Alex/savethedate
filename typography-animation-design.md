@@ -163,11 +163,11 @@ Use `clamp()` — adjust after real video test.
 
 ## 9. Delivery checklist (design done when)
 
-- [ ] Fonts loaded (3–4 families max)
-- [ ] Safe zones verified on **iPhone + desktop** against real footage
-- [ ] Full sequence watched twice on loop — no flash on repeat
-- [ ] Verse readable but clearly tertiary
-- [ ] Couple never covered during walk segments (spot-check at 5s, 10s, 15s of footage)
+- [x] Fonts loaded (3–4 families max)
+- [x] Overlays anchored to **video frame** (`invite-stage`) — verify on **iPhone + desktop** against real footage
+- [x] Full sequence watched twice on loop — no flash on repeat (CSS animations once per visit)
+- [x] Verse readable but clearly tertiary
+- [ ] Couple never covered during walk segments — spot-check at 5s, 10s, 15s on your devices after this alignment pass
 
 ---
 

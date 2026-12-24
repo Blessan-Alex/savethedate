@@ -34,6 +34,11 @@ yarn-error.log*
 .env*
 !.env.example
 
+# local media (masters + synced copies for dev)
+/assets/
+/public/media/*
+!/public/media/.gitkeep
+
 # vercel
 .vercel
 
