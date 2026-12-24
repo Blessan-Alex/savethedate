@@ -1,8 +1,14 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Save-the-date site for Anith & Blessy — Next.js on Vercel.
 
 ## Getting Started
 
-First, run the development server:
+Copy env template (optional until video is uploaded):
+
+```bash
+cp .env.example .env.local
+```
+
+Run the development server:
 
 ```bash
 npm run dev
@@ -14,11 +20,14 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) — full-screen black placeholder until Phase 3.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy to Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Push the repo to GitHub (or GitLab).
+2. Import at [vercel.com/new](https://vercel.com/new), or run `npx vercel login` then `npx vercel --prod`.
+
+See [`phased-plan.md`](phased-plan.md) for phases.
 
 ## Learn More
 

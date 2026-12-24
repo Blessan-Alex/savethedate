@@ -13,12 +13,18 @@ One page, one link. Next.js on Vercel. Video plays **automatically**, **loops**,
 
 **Goal:** App runs and deploys to Vercel.
 
-- [ ] Create Next.js (App Router) + Tailwind
-- [ ] Single route: `/` only
-- [ ] Connect repo → Vercel → first deploy
-- [ ] Env vars ready for media URLs (empty until Phase 2)
+- [x] Create Next.js (App Router) + Tailwind
+- [x] Single route: `/` only
+- [ ] Connect repo → Vercel → first deploy *(local git ready; see deploy steps below)*
+- [x] Env vars ready for media URLs (empty until Phase 2) — [`.env.example`](.env.example), [`lib/media.ts`](lib/media.ts)
 
 **Done when:** Production URL loads a simple full-screen layout on phone and desktop.
+
+**Deploy (finish Phase 1):**
+
+1. Push this folder to GitHub/GitLab (create empty repo, then `git remote add origin <url>` && `git push -u origin master`).
+2. [vercel.com/new](https://vercel.com/new) → Import repo → Deploy, **or** run `npx vercel login` then `npx vercel --prod` from the project root.
+3. Record production URL here: **\_pending\_**
 
 ---
 
